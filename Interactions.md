@@ -6,12 +6,13 @@ The main logic is as follows: we have attached a specific interaction to the pla
 We have 3 types of classes: 
 - The interaction: Which has the role of doing something, it is mainly the consequence of a button pressed by the player.
 - The interaction launcher: Which has the role to call the interaction attached to the player.
-- The interaction updater: Which has the role to update the interaction attached to the player.
+- The interaction trigger: Which has the role to update the interaction attached to the player.
 
 # How to add a new interaction
 
-1. Create the new interaction class with a "Call" method in the file _Interaction.Dictionary_.
-2. In class **Interaction.Dictionary.InteractionsList** :
-    - Add new value to the _InteractionName_ enum.
-    - Add new value to the dictionary (using the method _PopulateDictionary_).
-    - Add new information in the doc
+1. Create the new interaction class:
+- With a "Call" method in the file _Interaction.Dictionary_.
+- Should inherit from the class _InteractionCore_.
+2. Create the new trigger class
+- With a "RemoveComponent" and "AddComponent" method in the file _Interaction.Trigger_.
+- Should inherit from the class _TriggerCore_.
